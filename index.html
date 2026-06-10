@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável - Agrinho</title>
+    <style>
+        /* RESET & VARIÁVEIS DE DESIGN */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #1b4332;       /* Verde Escuro / Floresta */
+            --primary-light: #2d6a4f; /* Verde Médio */
+            --secondary: #d8f3dc;     /* Verde Pastel Suave */
+            --accent: #ffb703;        /* Amarelo Ouro / Sol / Colheita */
+            --dark: #1b263b;          /* Grafite Azulado Escuro */
+            --light: #f8f9fa;         /* Off-White */
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* TIPOGRAFIA GLOBAL */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--primary);
+        }
+
+        p {
+            color: #4a5568;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+        }
+
+        /* HEADER & NAVEGAÇÃO */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-symbol {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(45, 106, 79, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            color: var(--primary-light);
+            font-weight: 400;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+            background-color: var(--secondary);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 10rem 2rem 6rem 2rem;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        /* Decorações flutuantes no fundo */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(45, 106, 79, 0.05);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 183, 3, 0.08);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            background-color: var(--white);
+            color: var(--primary-light);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        .hero-badge::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .hero h1 span {
+            color: var(--primary-light);
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            text-align: center;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(27, 67, 50, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(27, 67, 50, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(27, 67, 50, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Ilustração em SVG Inteligente e interativa */
+        .hero-illustration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-svg {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* CONTEXTO AGRINHO & CONCEITO */
+        .section {
+            padding: 6rem 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #718096;
+            margin-top: 1.5rem;
+        }
+
+        /* GRID DE INFORMAÇÕES DE PILAR */
+        .pilares-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .pilar-card {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pilar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .pilar-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .icon-agro {
+            background-color: #ffe8cc;
+            color: #f76707;
+        }
+
+        .icon-sustentavel {
+            background-color: var(--secondary);
+            color: var(--primary-light);
+        }
+
+        .icon-equilibrio {
+            background-color: #e3faf2;
+            color: #0ca678;
+        }
+
+        .pilar-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .pilar-card p {
+            font-size: 1rem;
+            color: #4a5568;
+            flex-grow: 1;
+        }
+
+        /* SEÇÃO DE DADOS & REGISTROS OFICIAIS (MAPA / EMBRAPA / IPEA) */
+        .dados-section {
+            background-color: #f1f5f9;
+        }
+
+        .dados-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .dados-infograficos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .info-box {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary-light);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .info-box:hover {
+            transform: scale(1.03);
+        }
+
+        .info-box h4 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box p {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+
+        .info-box span {
+            font-size: 0.8rem;
+            color: var(--primary-light);
+            display: block;
+            margin-top: 0.5rem;
+            font-weight: bold;
+            background-color: var(--secondary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .dados-conteudo h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .dados-conteudo .paragrafo-destaque {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .orgaos-logos {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .orgao-tag {
+            background-color: var(--white);
+            border: 1px solid rgba(0,0,0,0.08);
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--primary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .orgao-tag::before {
+            content: '✓';
+            color: var(--accent);
+        }
+
+        /* METODOS E PRÁTICAS SUSTENTÁVEIS (COMO FAZER?) */
+        .praticas-tab-section {
+            background-color: var(--white);
+        }
+
+        .praticas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pratica-item {
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 16px;
+            overflow: hidden;
+            background-color: var(--light);
+            transition: var(--transition);
+        }
+
+        .pratica-item:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        .pratica-banner {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            padding: 1.5rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pratica-banner h3 {
+            color: var(--white);
+            font-size: 1.15rem;
+            margin: 0;
+        }
+
+        .pratica-badge {
+            background-color: var(--accent);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .pratica-body {
+            padding: 1.5rem;
+        }
+
+        .pratica-body ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .pratica-body ul li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            color: #4a5568;
+        }
+
+        .pratica-body ul li::before {
+            content: '✦';
+            color: var(--primary-light);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* CALCULADORA DE ATITUDE / COMPROMISSO SUSTENTÁVEL */
+        .calculator-section {
+            background: linear-gradient(135deg, var(--primary), #112a1f);
+            color: var(--white);
+            position: relative;
+        }
+
+        .calculator-section h2, .calculator-section p {
+            color: var(--white);
+        }
+
+        .calculator-section .section-header h2::after {
+            background-color: var(--accent);
+        }
+
+        .calc-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .calc-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .calc-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .calc-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent);
+        }
+
+        .calc-info h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .calc-info p {
+            color: #b3cbb9;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        /* Switch Customizado */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+            flex-shrink: 0;
+        }
+
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #4a5568;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .calc-result {
+            margin-top: 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+        }
+
+        .result-score {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .score-bar-bg {
+            background-color: rgba(255, 255, 255, 0.1);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            max-width: 400px;
+            margin: 1rem auto;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent);
+            transition: width 0.5s ease-in-out;
+            border-radius: 6px;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .result-feedback {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        /* FAQ / DÚVIDAS DO CIDADÃO */
+        .faq-section {
+            background-color: var(--light);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.04);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary-light);
+            transition: var(--transition);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #fcfdfd;
+            border-top: 1px solid transparent;
+        }
+
+        .faq-answer-inner {
+            padding: 1.5rem;
+            color: #4a5568;
+            font-size: 0.98rem;
+        }
+
+        /* Ativo quando clicado via JS */
+        .faq-item.active {
+            border-color: var(--secondary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+            color: var(--accent);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px; /* valor seguro para animação */
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* FOOTER & CHAMADO */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 4rem 2rem 1.5rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .footer-links h4 {
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--white);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-illustration {
+                order: -1;
+            }
+
+            .dados-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero {
+                padding-top: 8rem;
+            }
+
+            .dados-infograficos {
+                grid-template-columns: 1fr;
+            }
+
+            .calc-box {
+                padding: 1.5rem;
+            }
+
+            .calc-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-symbol">A</div>
+                <div class="logo-text">Agrinho<span>Sustentável</span></div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" class="active">Início</a></li>
+                    <li><a href="#pilares">Os Pilares</a></li>
+                    <li><a href="#dados">Ciência e Dados</a></li>
+                    <li><a href="#solucoes">Boas Práticas</a></li>
+                    <li><a href="#calculadora">Sua Atitude</a></li>
+                    <li><a href="#faq">Dúvidas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (INÍCIO) -->
+    <section class="hero" id="inicio">
+        <div class="hero-container">
+            <div>
+                <span class="hero-badge">Tema Agrinho 2026</span>
+                <h1>Agro Forte, <br>Futuro Sustentável: <span>Equilíbrio Perfeito</span></h1>
+                <p>Descubra como o Brasil lidera a revolução do campo que alimenta o mundo utilizando a ciência, a tecnologia e a preservação ambiental como aliadas essenciais.</p>
+                <div class="hero-actions">
+                    <a href="#solucoes" class="btn btn-primary">Conhecer Práticas Sustentáveis</a>
+                    <a href="#dados" class="btn btn-outline">Ver Dados Oficiais</a>
+                </div>
+            </div>
+            <div class="hero-illustration">
+                <!-- SVG Dinâmico representando a harmonia entre Tecnologia, Produção e Natureza -->
+                <svg class="hero-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+                    <!-- Fundo do Globo/Meio Ambiente -->
+                    <circle cx="200" cy="200" r="170" fill="#e8f5e9" />
+                    <circle cx="200" cy="200" r="140" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-dasharray="8 6" />
+                    
+                    <!-- Folhas Verdes de Preservação -->
+                    <path d="M 200,80 C 130,130 140,250 200,320 C 260,250 270,130 200,80 Z" fill="#2d6a4f" opacity="0.85" />
+                    <path d="M 200,120 C 155,160 162,240 200,290 C 238,240 245,160 200,120 Z" fill="#52b788" />
+                    
+                    <!-- Sol/Riqueza e Energia solar sustentável -->
+                    <circle cx="200" cy="205" r="50" fill="#ffb703" opacity="0.9" />
+                    
+                    <!-- Linhas da Folha (Estrutura da vida) -->
+                    <path d="M 200,120 L 200,290" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+                    <path d="M 200,170 C 215,165 225,160 230,150" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" />
+                    <path d="M 200,195 C 185,190 175,185 170,175" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" />
+                    <path d="M 200,220 C 215,215 225,210 230,200" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" />
+                    
+                    <!-- Conexão Digital/Tecnologia (Engrenagens/Nós) -->
+                    <circle cx="100" cy="180" r="15" fill="#1b4332" />
+                    <path d="M 100,180 L 140,200" stroke="#1b4332" stroke-width="2" />
+                    <circle cx="300" cy="180" r="15" fill="#1b4332" />
+                    <path d="M 300,180 L 260,200" stroke="#1b4332" stroke-width="2" />
+                    
+                    <!-- Broto crescendo (Cuidado e Futuro) -->
+                    <path d="M 200,280 Q 200,330 230,340" stroke="#d8f3dc" stroke-width="6" fill="none" stroke-linecap="round" />
+                    <path d="M 230,340 C 240,330 250,335 245,345 C 240,350 230,345 230,340 Z" fill="#ffb703" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- PILARES DO TEMA -->
+    <section class="section" id="pilares">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Os Pilares do Nosso Futuro</h2>
+                <p>O equilíbrio entre alimentar as pessoas e conservar o planeta não é uma utopia, mas uma realidade em constante evolução baseada em três conceitos integrados.</p>
+            </div>
+            
+            <div class="pilares-grid">
+                <!-- Pilar 1: Agro Forte -->
+                <div class="pilar-card">
+                    <div>
+                        <div class="pilar-icon icon-agro">🌾</div>
+                        <h3>Agro Forte</h3>
+                        <p>Significa ter um setor produtivo moderno, seguro e economicamente viável. Representa a segurança alimentar do Brasil e do mundo, garantindo empregos, progresso social e inserção de tecnologia na vida do homem do campo.</p>
+                    </div>
+                </div>
+
+                <!-- Pilar 2: Futuro Sustentável -->
+                <div class="pilar-card">
+                    <div>
+                        <div class="pilar-icon icon-sustentavel">🌱</div>
+                        <h3>Futuro Sustentável</h3>
+                        <p>Consiste no manejo inteligente do solo, preservação das fontes de água e biodiversidade. Com práticas sustentáveis, garantimos que os recursos vitais permaneçam férteis e utilizáveis pelas próximas gerações.</p>
+                    </div>
+                </div>
+
+                <!-- Pilar 3: O Equilíbrio -->
+                <div class="pilar-card">
+                    <div>
+                        <div class="pilar-icon icon-equilibrio">⚖️</div>
+                        <h3>Equilíbrio Essencial</h3>
+                        <p>O grande diferencial: produzir mais sem abrir novas áreas. Usando a ciência de órgãos como a <strong>Embrapa</strong>, mostramos que a conservação da mata nativa protege o microclima essencial para as próprias lavouras.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE DADOS, CIÊNCIA E REGISTROS -->
+    <section class="section dados-section" id="dados">
+        <div class="section-container">
+            <div class="dados-container">
+                <div class="dados-infograficos">
+                    <div class="info-box">
+                        <h4>66%</h4>
+                        <p>Vegetação Nativa Preservada</p>
+                        <span>Dado: Embrapa Solos</span>
+                    </div>
+                    <div class="info-box">
+                        <h4>+20%</h4>
+                        <p>Ganho de Produtividade</p>
+                        <span>Sistemas Integrados (ILPF)</span>
+                    </div>
+                    <div class="info-box">
+                        <h4>54M</h4>
+                        <p>Hectares com Plantio Direto</p>
+                        <span>Estimativa MAPA</span>
+                    </div>
+                    <div class="info-box">
+                        <h4>10,9%</h4>
+                        <p>Crescimento PIB Agro</p>
+                        <span>Análise Recente Ipea</span>
+                    </div>
+                </div>
+                
+                <div class="dados-conteudo">
+                    <span class="hero-badge" style="background-color: var(--secondary);">Dados Científicos</span>
+                    <h3>O que diz a Ciência Brasileira?</h3>
+                    <p class="paragrafo-destaque">A produção de alimentos de alta qualidade e o cuidado com a natureza caminham de mãos dadas no Brasil.</p>
+                    <p>Estudos da <strong>Embrapa</strong> e do <strong>Ipea</strong> comprovam que agricultores que aplicam rotação de culturas, manejo sustentável do solo e uso racional da água conseguem manter suas terras saudáveis enquanto elevam a rentabilidade financeira.</p>
+                    <p>O Ministério da Agricultura (<strong>MAPA</strong>) apoia o Plano ABC+ (Agropecuária de Baixa Emissão de Carbono), que promove tecnologias focadas em reduzir o impacto climático do setor agropecuário nacional.</p>
+                    
+                    <div class="orgaos-logos">
+                        <span class="orgao-tag">Embrapa</span>
+                        <span class="orgao-tag">MAPA</span>
+                        <span class="orgao-tag">Ipea</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUÇÕES E PRÁTICAS SUSTENTÁVEIS -->
+    <section class="section praticas-tab-section" id="solucoes">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Como Conquistar Esse Equilíbrio na Prática?</h2>
+                <p>Conheça as principais técnicas desenvolvidas e incentivadas pelos órgãos brasileiros de pesquisa para revolucionar a forma como produzimos e preservamos.</p>
+            </div>
+
+            <div class="praticas-grid">
+                <!-- Prática 1 -->
+                <div class="pratica-item">
+                    <div class="pratica-banner">
+                        <h3>Sistema ILPF</h3>
+                        <span class="pratica-badge">Integração</span>
+                    </div>
+                    <div class="pratica-body">
+                        <p>Associa lavoura, pecuária e floresta em uma mesma área para otimizar espaço.</p>
+                        <ul>
+                            <li>Recuperação de áreas degradadas</li>
+                            <li>Gera sombra e conforto térmico para o gado</li>
+                            <li>Sequestra carbono através das árvores</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Prática 2 -->
+                <div class="pratica-item">
+                    <div class="pratica-banner">
+                        <h3>Sistema de Plantio Direto</h3>
+                        <span class="pratica-badge">Conservação</span>
+                    </div>
+                    <div class="pratica-body">
+                        <p>O cultivo é realizado diretamente sobre a palhada da cultura anterior, sem arar a terra.</p>
+                        <ul>
+                            <li>Evita a erosão causada pelas chuvas</li>
+                            <li>Mantém a umidade e vida útil do solo</li>
+                            <li>Reduz o uso de combustíveis nos tratores</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Prática 3 -->
+                <div class="pratica-item">
+                    <div class="pratica-banner">
+                        <h3>Controle Biológico</h3>
+                        <span class="pratica-badge">Tecnologia</span>
+                    </div>
+                    <div class="pratica-body">
+                        <p>Utilização de inimigos naturais (insetos úteis ou fungos) para controlar pragas de forma ecológica.</p>
+                        <ul>
+                            <li>Menor dependência de defensivos químicos</li>
+                            <li>Melhor saúde para quem consome e quem aplica</li>
+                            <li>Preserva os polinizadores naturais, como abelhas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERATIVIDADE: CALCULADORA DE ATITUDES SUSTENTÁVEIS -->
+    <section class="section calculator-section" id="calculadora">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Calculadora do Consumidor e Produtor Consciente</h2>
+                <p>Nossas pequenas ações diárias no consumo e na produção impactam diretamente esse equilíbrio. Teste seus hábitos abaixo!</p>
+            </div>
+
+            <div class="calc-box">
+                <div class="calc-intro">
+                    <p>Ative os hábitos que você ou sua família já praticam ou apoiam para recalcular o nível de sustentabilidade:</p>
+                </div>
+
+                <div class="calc-grid">
+                    <!-- Item 1 -->
+                    <div class="calc-item">
+                        <div class="calc-info">
+                            <h4>Consumo consciente e sem desperdício</h4>
+                            <p>Planejo as compras para evitar que restos de vegetais ou carnes estraguem no lixo.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" class="sustentabilidade-toggle" data-points="25">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="calc-item">
+                        <div class="calc-info">
+                            <h4>Apoio a produtores locais e feiras</h4>
+                            <p>Compro alimentos produzidos próximos à minha cidade, reduzindo emissões no transporte.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" class="sustentabilidade-toggle" data-points="25">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="calc-item">
+                        <div class="calc-info">
+                            <h4>Busca por selos e origens certificadas</h4>
+                            <p>Prefiro marcas que demonstram compromisso com o desmatamento zero e selos de rastreabilidade.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" class="sustentabilidade-toggle" data-points="25">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="calc-item">
+                        <div class="calc-info">
+                            <h4>Disseminação de informação (Consciência)</h4>
+                            <p>Compartilho ideias corretas e evito fake news sobre o agro de verdade e as leis ambientais.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" class="sustentabilidade-toggle" data-points="25">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="calc-result">
+                    <div class="result-score">Índice de Sustentabilidade: <span id="score-val">0</span>%</div>
+                    <div class="score-bar-bg">
+                        <div class="score-bar-fill" id="score-fill"></div>
+                    </div>
+                    <div class="result-feedback" id="calc-feedback">Clique nas opções acima para ver seu resultado!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ / DÚVIDAS COMUNS -->
+    <section class="section faq-section" id="faq">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Perguntas Frequentes</h2>
+                <p>Desmistificando a relação entre a força do agronegócio e a conservação do ecossistema.</p>
+            </div>
+
+            <div class="faq-container">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">É possível o agro crescer sem desmatar florestas nativas?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Sim, totalmente! Segundo a <strong>Embrapa</strong>, o Brasil possui milhões de hectares de pastagens degradadas que podem ser convertidas em áreas agrícolas férteis. Tecnologias como adubação verde, correção do solo e plantio direto aumentam drasticamente a produtividade na mesma quantidade de espaço existente.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">O que o Código Florestal Brasileiro exige do produtor rural?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            O Código Florestal Brasileiro determina a proteção das Áreas de Preservação Permanente (APPs), como as margens de rios, e exige que todo imóvel rural mantenha uma parcela com cobertura de vegetação nativa chamada de Reserva Legal, que varia de 20% (Sul/Sudeste) a até 80% (na Amazônia Legal).
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">Como a tecnologia contribui para o agro sustentável?</div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            A tecnologia atua com sensores de umidade no solo que evitam o desperdício de água, drones que aplicam defensivos apenas nas folhas doentes diminuindo o uso químico, e sementes melhoradas geneticamente pela ciência que resistem melhor às mudanças climáticas e pragas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <h3>Agrinho 2026</h3>
+                <p>Educação de qualidade, desenvolvimento rural responsável e cidadania ativa para construir o futuro hoje.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#pilares">Os Pilares</a></li>
+                    <li><a href="#dados">Ciência e Dados</a></li>
+                    <li><a href="#solucoes">Boas Práticas</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Fontes Confiáveis</h4>
+                <ul>
+                    <li><a href="https://www.embrapa.br" target="_blank">Embrapa</a></li>
+                    <li><a href="https://www.gov.br/agricultura/pt-br" target="_blank">MAPA</a></li>
+                    <li><a href="https://www.ipea.gov.br" target="_blank">Ipea</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Projeto de Conscientização Agrinho. Todos os direitos reservados.</p>
+            <p>Criado com amor pela educação sustentável.</p>
+        </div>
+    </footer>
+
+    <!-- INTERATIVIDADE JS -->
+    <script>
+        // 1. Script para o funcionamento do FAQ (Abertura e Fechamento suave)
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Fecha todos os FAQs ativos antes de abrir o clicado
+                faqItems.forEach(innerItem => innerItem.classList.remove('active'));
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // 2. Lógica Interativa da Calculadora de Atitudes
+        const toggles = document.querySelectorAll('.sustentabilidade-toggle');
+        const scoreVal = document.getElementById('score-val');
+        const scoreFill = document.getElementById('score-fill');
+        const calcFeedback = document.getElementById('calc-feedback');
+
+        function updateScore() {
+            let total = 0;
+            toggles.forEach(toggle => {
+                if (toggle.checked) {
+                    total += parseInt(toggle.getAttribute('data-points'));
+                }
+            });
+
+            // Atualiza valores visuais
+            scoreVal.textContent = total;
+            scoreFill.style.width = total + '%';
+
+            // Altera mensagens com base no engajamento
+            if (total === 0) {
+                calcFeedback.textContent = "Selecione as ações que você pratica para ver sua pontuação!";
+                calcFeedback.style.color = "#e2e8f0";
+            } else if (total > 0 && total <= 50) {
+                calcFeedback.textContent = "Bom começo! Que tal tentar incluir novos hábitos sustentáveis na sua rotina?";
+                calcFeedback.style.color = "#ffb703";
+            } else if (total > 50 && total <= 75) {
+                calcFeedback.textContent = "Muito bem! Você demonstra um ótimo entendimento e atitude perante o equilíbrio ambiental!";
+                calcFeedback.style.color = "#c8e6c9";
+            } else if (total === 100) {
+                calcFeedback.textContent = "Excelente! Você é um verdadeiro embaixador do Agro Forte e do Futuro Sustentável! Parabéns!";
+                calcFeedback.style.color = "#52b788";
+            }
+        }
+
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', updateScore);
+        });
+
+        // 3. Highlight Ativo de Navegação ao Rolar a Página
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 180)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
